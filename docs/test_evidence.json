@@ -1,0 +1,67 @@
+{
+  "overall_status": "ALL_PASS",
+  "passed": 12,
+  "total": 12,
+  "tests": [
+    {
+      "test": "T1_ZERO_SILENT_DATA_LOSS",
+      "status": "PASS",
+      "detail": "recon_rows=4, unaccounted_rows=0"
+    },
+    {
+      "test": "T2_IDEMPOTENT_UNIQUENESS",
+      "status": "PASS",
+      "detail": "silver_dups=0, gold_dups=0"
+    },
+    {
+      "test": "T3_LEGAL_HOLD_PROTECTION",
+      "status": "PASS",
+      "detail": "unsafe_deletes=0, purges_blocked_or_locked=19"
+    },
+    {
+      "test": "T4_AI_SCHEMA_DRIFT_MAPPING",
+      "status": "PASS",
+      "detail": "batch_lot_id->lot_number_mappings=1"
+    },
+    {
+      "test": "T5_FAULT_ANOMALY_SEPARATION",
+      "status": "PASS",
+      "detail": "BATCH_001=39.79, BATCH_002=100.0"
+    },
+    {
+      "test": "T6_ML_BENCHMARK_F1",
+      "status": "PASS",
+      "detail": "F1=1.0000"
+    },
+    {
+      "test": "T7_QUARANTINE_PRESERVED",
+      "status": "PASS",
+      "detail": "quarantined_rows=8"
+    },
+    {
+      "test": "T8_AI_BUDGET_UNDER_CAP",
+      "status": "PASS",
+      "detail": "total_ai_spend_usd=$0.02674 / $40.00"
+    },
+    {
+      "test": "T9_AUDIT_EVIDENCE_IMMUTABLE",
+      "status": "PASS",
+      "detail": "audit_events=2"
+    },
+    {
+      "test": "T10_MULTI_GOLD_METADATA_DRIVEN",
+      "status": "PASS",
+      "detail": "pipelines=3, pv_gold=104, pol_gold=4"
+    },
+    {
+      "test": "T11_TABLE_WISE_RECON_HEALTHY",
+      "status": "PASS",
+      "detail": "healthy=3/3"
+    },
+    {
+      "test": "T12_AI_PLAYBOOK_SAFETY_GATE",
+      "status": "PASS",
+      "detail": "playbook_rules=5, unsafe_delete_auto_eligible=0"
+    }
+  ]
+}

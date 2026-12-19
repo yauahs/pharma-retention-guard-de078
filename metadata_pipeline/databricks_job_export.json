@@ -1,0 +1,88 @@
+﻿{
+  "created_time": 1797662148162,
+  "creator_user_name": "tejas.g@diggibyte.com",
+  "job_id": 1017337052610584,
+  "run_as_user_name": "tejas.g@diggibyte.com",
+  "settings": {
+    "description": "Single generic Bronze loader + config-driven Silver \u0026 Gold orchestrators (dbutils.notebook.run from config.pipeline_metadata_registry) + table-wise reconciliation, ML scoring, AI briefs \u0026 quality gate.",
+    "email_notifications": {},
+    "format": "MULTI_TASK",
+    "max_concurrent_runs": 1,
+    "name": "DE-078 Metadata-Driven Pharma Retention Pipeline",
+    "queue": {
+      "enabled": true
+    },
+    "tags": {
+      "domain": "pharma-gxp",
+      "pattern": "metadata-driven",
+      "problem_id": "DE-078"
+    },
+    "tasks": [
+      {
+        "description": "Single generic Bronze loader reading CSV/JSONL/TXT straight from landing volume using config table",
+        "disabled": false,
+        "email_notifications": {},
+        "notebook_task": {
+          "notebook_path": "/Users/tejas.g@diggibyte.com/pharma_retention_guard/pipeline/01_bronze_loader",
+          "source": "WORKSPACE"
+        },
+        "run_if": "ALL_SUCCESS",
+        "task_key": "01_bronze_loader",
+        "timeout_seconds": 0
+      },
+      {
+        "depends_on": [
+          {
+            "task_key": "01_bronze_loader"
+          }
+        ],
+        "description": "Loops config.pipeline_metadata_registry and runs each silver_notebook_path dynamically",
+        "disabled": false,
+        "email_notifications": {},
+        "notebook_task": {
+          "notebook_path": "/Users/tejas.g@diggibyte.com/pharma_retention_guard/pipeline/02_silver_orchestrator",
+          "source": "WORKSPACE"
+        },
+        "run_if": "ALL_SUCCESS",
+        "task_key": "02_silver_orchestrator",
+        "timeout_seconds": 0
+      },
+      {
+        "depends_on": [
+          {
+            "task_key": "02_silver_orchestrator"
+          }
+        ],
+        "description": "Loops config.pipeline_metadata_registry and runs each gold_notebook_path dynamically",
+        "disabled": false,
+        "email_notifications": {},
+        "notebook_task": {
+          "notebook_path": "/Users/tejas.g@diggibyte.com/pharma_retention_guard/pipeline/03_gold_orchestrator",
+          "source": "WORKSPACE"
+        },
+        "run_if": "ALL_SUCCESS",
+        "task_key": "03_gold_orchestrator",
+        "timeout_seconds": 0
+      },
+      {
+        "depends_on": [
+          {
+            "task_key": "03_gold_orchestrator"
+          }
+        ],
+        "description": "Table-wise Bronze-\u003eSilver-\u003eGold recon, ML scoring, AI incident briefs, playbook \u0026 9 assertions",
+        "disabled": false,
+        "email_notifications": {},
+        "notebook_task": {
+          "notebook_path": "/Users/tejas.g@diggibyte.com/pharma_retention_guard/pipeline/04_recon_ml_and_audit",
+          "source": "WORKSPACE"
+        },
+        "run_if": "ALL_SUCCESS",
+        "task_key": "04_recon_ml_and_audit",
+        "timeout_seconds": 0
+      }
+    ],
+    "timeout_seconds": 0,
+    "webhook_notifications": {}
+  }
+}

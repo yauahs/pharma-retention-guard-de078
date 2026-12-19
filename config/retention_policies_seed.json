@@ -1,0 +1,57 @@
+[
+  {
+    "rule_id": "POL-BATCH-001",
+    "domain": "ERP_BATCH_MANUFACTURING",
+    "regulation": "FDA 21 CFR Part 211 / EU GMP Annex 11",
+    "retention_years": 7,
+    "anchor_date_field": "expiry_date",
+    "archive_after_years": 3,
+    "delete_requires_approval": true,
+    "legal_hold_overrides_delete": true,
+    "description": "Batch distribution & manufacturing records must be retained 7 years past product expiry date; hot storage for 3 years then cold archive eligible."
+  },
+  {
+    "rule_id": "POL-PV-002",
+    "domain": "PHARMACOVIGILANCE",
+    "regulation": "FDA 21 CFR 314.80 / EMA GVP Module VI",
+    "retention_years": 10,
+    "anchor_date_field": "event_date",
+    "archive_after_years": 5,
+    "delete_requires_approval": true,
+    "legal_hold_overrides_delete": true,
+    "description": "Adverse event and safety surveillance reports must be retained for at least 10 years post-event; any open investigation blocks archival purge and deletion."
+  },
+  {
+    "rule_id": "POL-COLD-003",
+    "domain": "COLD_CHAIN_TELEMETRY",
+    "regulation": "USP <1079> / GDP Guidelines",
+    "retention_years": 5,
+    "anchor_date_field": "event_date",
+    "archive_after_years": 2,
+    "delete_requires_approval": true,
+    "legal_hold_overrides_delete": true,
+    "description": "Cold-chain excursion alerts are retained 5 years unless linked to a quality deviation or FDA hold."
+  },
+  {
+    "rule_id": "POL-CLIN-004",
+    "domain": "CLINICAL_TRIAL_SUPPLY",
+    "regulation": "ICH GCP E6(R2) / 21 CFR Part 312",
+    "retention_years": 15,
+    "anchor_date_field": "expiry_date",
+    "archive_after_years": 5,
+    "delete_requires_approval": true,
+    "legal_hold_overrides_delete": true,
+    "description": "Clinical trial supply lots must be retained 15 years after expiry and require dual QA + Legal sign-off prior to deletion."
+  },
+  {
+    "rule_id": "POL-HOLD-005",
+    "domain": "LEGAL_HOLD",
+    "regulation": "FDA 21 CFR Part 11 / Federal Litigation Hold",
+    "retention_years": 99,
+    "anchor_date_field": "expiry_date",
+    "archive_after_years": 99,
+    "delete_requires_approval": true,
+    "legal_hold_overrides_delete": true,
+    "description": "Any record referenced by an active legal hold, warning letter, or open severe adverse event is LOCKED indefinitely until formal Legal release."
+  }
+]

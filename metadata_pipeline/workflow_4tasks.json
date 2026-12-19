@@ -1,0 +1,50 @@
+{
+  "job_id": 1017337052610584,
+  "new_settings": {
+    "name": "DE-078 Metadata-Driven Pharma Retention Pipeline",
+    "description": "Single generic Bronze loader + config-driven Silver & Gold orchestrators (dbutils.notebook.run from config.pipeline_metadata_registry) + table-wise reconciliation, ML scoring, AI briefs & quality gate.",
+    "max_concurrent_runs": 1,
+    "tags": {
+      "domain": "pharma-gxp",
+      "problem_id": "DE-078",
+      "pattern": "metadata-driven"
+    },
+    "tasks": [
+      {
+        "task_key": "01_bronze_loader",
+        "description": "Single generic Bronze loader reading CSV/JSONL/TXT straight from landing volume using config table",
+        "notebook_task": {
+          "notebook_path": "/Users/tejas.g@diggibyte.com/pharma_retention_guard/pipeline/01_bronze_loader",
+          "source": "WORKSPACE"
+        }
+      },
+      {
+        "task_key": "02_silver_orchestrator",
+        "description": "Loops config.pipeline_metadata_registry and runs each silver_notebook_path dynamically",
+        "depends_on": [{"task_key": "01_bronze_loader"}],
+        "notebook_task": {
+          "notebook_path": "/Users/tejas.g@diggibyte.com/pharma_retention_guard/pipeline/02_silver_orchestrator",
+          "source": "WORKSPACE"
+        }
+      },
+      {
+        "task_key": "03_gold_orchestrator",
+        "description": "Loops config.pipeline_metadata_registry and runs each gold_notebook_path dynamically",
+        "depends_on": [{"task_key": "02_silver_orchestrator"}],
+        "notebook_task": {
+          "notebook_path": "/Users/tejas.g@diggibyte.com/pharma_retention_guard/pipeline/03_gold_orchestrator",
+          "source": "WORKSPACE"
+        }
+      },
+      {
+        "task_key": "04_recon_ml_and_audit",
+        "description": "Table-wise Bronze->Silver->Gold recon, ML scoring, AI incident briefs, playbook & 9 assertions",
+        "depends_on": [{"task_key": "03_gold_orchestrator"}],
+        "notebook_task": {
+          "notebook_path": "/Users/tejas.g@diggibyte.com/pharma_retention_guard/pipeline/04_recon_ml_and_audit",
+          "source": "WORKSPACE"
+        }
+      }
+    ]
+  }
+}

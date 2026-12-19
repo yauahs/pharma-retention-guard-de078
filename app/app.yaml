@@ -1,0 +1,10 @@
+command:
+  - streamlit
+  - run
+  - app.py
+
+env:
+  - name: DATABRICKS_CATALOG
+    value: tejas_gunjal
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: 7adde808ba4f3d39

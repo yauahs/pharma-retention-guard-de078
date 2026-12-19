@@ -1,0 +1,31 @@
+{
+  "project_name": "pharma-retention-guard",
+  "catalog": "tejas_gunjal",
+  "warehouse_name": "tejas_gunjal",
+  "volume_path": "/Volumes/tejas_gunjal/raw/landing",
+  "schemas": ["config", "raw", "bronze", "silver", "ml", "gold", "ops"],
+  "ai_budget_usd": 40.0,
+  "ai_safety_stop_usd": 35.0,
+  "models": {
+    "fast": "system.ai.claude-haiku-5-5",
+    "reasoning": "system.ai.claude-sonnet-5-5",
+    "executive": "system.ai.claude-opus-5-5",
+    "embedding": "system.ai.bge-large-en"
+  },
+  "pricing_per_1m_tokens_usd": {
+    "system.ai.claude-haiku-5-5": {"input": 1.0, "output": 5.0},
+    "system.ai.claude-sonnet-5-5": {"input": 3.0, "output": 15.0},
+    "system.ai.claude-opus-5-5": {"input": 15.0, "output": 75.0},
+    "system.ai.bge-large-en": {"input": 0.1, "output": 0.0}
+  },
+  "sla": {
+    "max_late_arrival_hours": 48,
+    "archive_lead_days": 180,
+    "delete_grace_days": 30
+  },
+  "retention_defaults": {
+    "storage_cost_per_record_year_usd": 1.85,
+    "regulatory_fine_per_deleted_held_record_usd": 25000.0,
+    "manual_triage_minutes_per_exception": 45
+  }
+}

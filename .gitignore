@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
+*.log
+app/app_*patch*.json
+app/app_create_payload.json
+jobs/run_07_only.json
+data/landing/
